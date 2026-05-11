@@ -1,0 +1,39 @@
+{
+  "@@locale": "en",
+  "appTitle": "Flutter Template",
+
+  "btnOk": "OK",
+  "btnCancel": "Cancel",
+  "btnRetry": "Retry",
+  "btnSave": "Save",
+  "btnEdit": "Edit",
+  "btnDelete": "Delete",
+  "btnLogout": "Log out",
+  "btnConfirm": "Confirm",
+  "btnClose": "Close",
+  "btnSubmit": "Submit",
+
+  "titleSuccess": "Success",
+  "titleFailure": "Failure",
+  "titleWarning": "Warning",
+  "titleInfo": "Info",
+  "titleError": "Error",
+
+  "errorNetwork": "Network error. Please check your connection and try again.",
+  "errorServer": "Server error. Please try again later.",
+  "errorTimeout": "Request timed out",
+  "errorUnknown": "Unknown error",
+  "errorNoNetwork": "No network connection",
+  "errorUnauthorized": "Your session has expired. Please sign in again.",
+  "errorForbidden": "Access denied",
+  "errorNotFound": "Resource not found",
+
+  "validationRequired": "This field is required",
+  "validationInvalidFormat": "Invalid format",
+  "validationInvalidEmail": "Invalid email address",
+  "validationInvalidPhone": "Invalid phone number",
+  "validationLengthLimit": "Length must be between {min} and {max}",
+  "validationMinLength": "At least {min} characters required",
+  "validationMaxLength": "At most {max} characters",
+  "validationPasswordMismatch": "Passwords do not match"
+}

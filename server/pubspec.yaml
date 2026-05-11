@@ -1,0 +1,14 @@
+name: server
+description: Demo backend for the Flutter template (Dart shelf).
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: ^3.5.0
+
+dependencies:
+  shelf: ^1.4.0
+  shelf_router: ^1.1.4
+  shelf_web_socket: ^3.0.0
+  web_socket_channel: ^3.0.0
+  http_parser: ^4.0.2
