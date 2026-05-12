@@ -1,6 +1,11 @@
 # Demo Backend
 
-最小可用的 Dart shelf 后端，给 `template/` Flutter 工程做联调。
+最小可用的 Dart shelf mock 后端，给 `template/` Flutter 工程做联调。**契约已对齐 one/NestJS 项目**：
+
+- 全局前缀 `/api`（健康检查 `/health` 和 WS `/ws` 除外）
+- 统一包裹 `{code: 200, message: 'success', content: <data>}`
+- Token 驼峰 `accessToken / refreshToken / expiresIn`
+- 登录走手机号 + SMS 验证码
 
 ## 启动
 
@@ -13,45 +18,51 @@ dart run bin/server.dart
 
 默认端口 8080；可用 `PORT=9000 dart run bin/server.dart` 覆盖。
 
-## 提供的接口
+## 接口
 
 | 方法 | 路径 | 用途 |
 |---|---|---|
-| POST | `/auth/login` | 任意非空 username/password 都通过，返回 token |
-| POST | `/auth/register` | 同上 |
-| POST | `/auth/refresh` | 把 refresh token 换成新的 access token |
-| POST | `/auth/logout` | 200 |
-| POST | `/auth/forgot-password` | 200 |
-| GET  | `/profile` | 返回 demo 用户（带 pravatar 头像）|
-| PUT  | `/profile` | 部分字段更新内存里的 demo 用户 |
-| POST | `/profile/avatar` | 忽略上传内容，返回带时间戳的 pravatar URL |
-| POST | `/profile/change-password` | 200 |
-| POST | `/files` | 忽略上传，返回伪 URL |
+| GET  | `/health` | 健康检查（不带 /api 前缀） |
+| POST | `/api/auth/sms/send` | 发送验证码，**控制台打印** `[SMS dev] phone=... code=...` |
+| POST | `/api/auth/sms/login` | phone + code → tokens |
+| POST | `/api/auth/refresh` | 用 refreshToken 换新 tokens |
+| POST | `/api/auth/logout` | 200 |
+| POST | `/api/auth/change-password` | oldPassword + newPassword → 200 |
+| GET  | `/api/auth/me` | 当前用户（id/email/phone/nickname/avatar/bio/roles/permissions/creditBalance/...）|
+| PATCH| `/api/users/me/profile` | 更新 nickname/avatar/bio |
+| POST | `/api/profile/avatar` | mock 头像上传，返回 pravatar 链接（one 没此接口） |
+| POST | `/api/files` | mock 文件上传，返回伪 URL |
 | WS   | `/ws` | 聊天回显机器人：收到 `{type:'message'}` 后 300ms 回一条 bot 消息 |
-
-返回结构统一：`{ "code": 0, "message": "ok", "data": ... }`，与 Flutter 端 `ApiResponse<T>` 对齐。
 
 ## 鉴权
 
-除 `/auth/login` `/auth/register` `/auth/refresh` `/auth/forgot-password` `/ws` 外，其他接口必须带 `Authorization: Bearer xxx`。AuthInterceptor 会自动注入登录后拿到的 access token。
+除 `/api/auth/sms/*`、`/api/auth/refresh`、`/health`、`/ws` 外，其他接口必须带 `Authorization: Bearer <token>`。  
+服务端只检查 header 存在性，不校验签名。
 
-> 服务端只检查 header 存在性，不校验签名 —— 仅供前端 demo。
+## 切换 mock / one
+
+`template/.env.dev` 的 `API_BASE_URL` 改一行就行：
+
+```bash
+# 用本地 mock（默认）
+API_BASE_URL=http://localhost:8080/api
+WS_URL=ws://localhost:8080/ws
+
+# 用 one 的 NestJS 后端
+API_BASE_URL=http://localhost:4000/api
+WS_URL=ws://localhost:4000/ws    # one 暂无 WS，会一直重连
+```
+
+改完**必须重启 Flutter**（dotenv 不热加载）。
 
 ## 客户端配置
 
-`template/.env.dev`（默认值）：
-
-```
-API_BASE_URL=http://localhost:8080
-WS_URL=ws://localhost:8080/ws
-```
-
 ### Android 模拟器
 
-Android emulator 里 `localhost` 指模拟器自己，连宿主机要用 `10.0.2.2`：
+`localhost` 指模拟器自己，连宿主机要用 `10.0.2.2`：
 
 ```
-API_BASE_URL=http://10.0.2.2:8080
+API_BASE_URL=http://10.0.2.2:8080/api
 WS_URL=ws://10.0.2.2:8080/ws
 ```
 
@@ -75,21 +86,22 @@ android:usesCleartextTraffic="true"
 
 ### 真机
 
-把 `localhost` 换成宿主机的局域网 IP（`ipconfig getifaddr en0` 拿 Mac 的 IP），手机与电脑同一 WiFi。
+把 `localhost` 换成宿主机的局域网 IP（`ipconfig getifaddr en0`），手机与电脑同一 WiFi。
 
 ## 快速验证
 
 ```bash
-# 登录
-curl -s http://localhost:8080/auth/login \
+# 1) 发验证码 —— 看 server 终端会打 [SMS dev] phone=... code=XXXXXX
+curl -s -X POST http://localhost:8080/api/auth/sms/send \
   -H 'Content-Type: application/json' \
-  -d '{"username":"demo","password":"demo"}' | jq
+  -d '{"phone":"13800138000"}' | jq
 
-# 拿 profile
-TOKEN=$(curl -s http://localhost:8080/auth/login \
+# 2) 用上一步的 code 登录
+curl -s -X POST http://localhost:8080/api/auth/sms/login \
   -H 'Content-Type: application/json' \
-  -d '{"username":"demo","password":"demo"}' \
-  | jq -r '.data.access_token')
+  -d '{"phone":"13800138000","code":"<上面终端打出来的 6 位数>"}' | jq
 
-curl -s http://localhost:8080/profile -H "Authorization: Bearer $TOKEN" | jq
+# 3) 拿 token 调 /auth/me
+TOKEN=<上一步返回的 accessToken>
+curl -s http://localhost:8080/api/auth/me -H "Authorization: Bearer $TOKEN" | jq
 ```
