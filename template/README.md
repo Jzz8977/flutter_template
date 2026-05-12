@@ -32,9 +32,11 @@ dart run build_runner build
 flutter gen-l10n
 
 # 4. 运行（dev flavor）
-flutter run -t lib/main_dev.dart -d chrome     # Web
-flutter run -t lib/main_dev.dart                # 自动选设备
+flutter run -t lib/main_dev.dart -d chrome --web-port 5175   # Web（端口固定，方便 CORS 白名单）
+flutter run -t lib/main_dev.dart                              # 自动选设备
 ```
+
+> **Web 端必须用固定端口 `--web-port`**。Flutter web 默认随机端口，每次启动都变，后端 CORS 白名单跟不上。IntelliJ / VS Code 的 run 配置里也加上 `--web-port=5175`。
 
 ## 命令清单
 
