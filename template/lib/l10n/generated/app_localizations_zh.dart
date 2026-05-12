@@ -109,4 +109,36 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get validationPasswordMismatch => '两次输入的密码不一致';
+
+  @override
+  String get loginTitle => '登录';
+
+  @override
+  String get loginWelcome => '欢迎回来';
+
+  @override
+  String get loginPhoneLabel => '手机号';
+
+  @override
+  String get loginPhoneHint => '请输入手机号';
+
+  @override
+  String get loginCodeLabel => '验证码';
+
+  @override
+  String get loginCodeHint => '请输入验证码';
+
+  @override
+  String get loginSendCode => '获取验证码';
+
+  @override
+  String loginResendIn(int seconds) {
+    return '$seconds 秒后重试';
+  }
+
+  @override
+  String get loginCodeSent => '验证码已发送，请查看';
+
+  @override
+  String get loginSubmit => '登录 / 注册';
 }

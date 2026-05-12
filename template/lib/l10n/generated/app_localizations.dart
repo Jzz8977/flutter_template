@@ -289,6 +289,66 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'两次输入的密码不一致'**
   String get validationPasswordMismatch;
+
+  /// No description provided for @loginTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'登录'**
+  String get loginTitle;
+
+  /// No description provided for @loginWelcome.
+  ///
+  /// In zh, this message translates to:
+  /// **'欢迎回来'**
+  String get loginWelcome;
+
+  /// No description provided for @loginPhoneLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'手机号'**
+  String get loginPhoneLabel;
+
+  /// No description provided for @loginPhoneHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'请输入手机号'**
+  String get loginPhoneHint;
+
+  /// No description provided for @loginCodeLabel.
+  ///
+  /// In zh, this message translates to:
+  /// **'验证码'**
+  String get loginCodeLabel;
+
+  /// No description provided for @loginCodeHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'请输入验证码'**
+  String get loginCodeHint;
+
+  /// No description provided for @loginSendCode.
+  ///
+  /// In zh, this message translates to:
+  /// **'获取验证码'**
+  String get loginSendCode;
+
+  /// No description provided for @loginResendIn.
+  ///
+  /// In zh, this message translates to:
+  /// **'{seconds} 秒后重试'**
+  String loginResendIn(int seconds);
+
+  /// No description provided for @loginCodeSent.
+  ///
+  /// In zh, this message translates to:
+  /// **'验证码已发送，请查看'**
+  String get loginCodeSent;
+
+  /// No description provided for @loginSubmit.
+  ///
+  /// In zh, this message translates to:
+  /// **'登录 / 注册'**
+  String get loginSubmit;
 }
 
 class _AppLocalizationsDelegate

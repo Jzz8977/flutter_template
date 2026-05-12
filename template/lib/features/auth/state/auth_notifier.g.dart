@@ -33,7 +33,7 @@ final class AuthNotifierProvider
   AuthNotifier create() => AuthNotifier();
 }
 
-String _$authNotifierHash() => r'793bd05c74fb2ca5cdfcf423eca79607431d3155';
+String _$authNotifierHash() => r'0ba1bbe44104c4b087e579a193b27bd57f964347';
 
 abstract class _$AuthNotifier extends $AsyncNotifier<AuthState> {
   FutureOr<AuthState> build();

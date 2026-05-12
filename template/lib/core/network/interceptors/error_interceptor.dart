@@ -21,7 +21,7 @@ class ErrorInterceptor extends Interceptor {
       final message = data['message'] as String?;
       final extra = response.requestOptions.extra;
 
-      if (code == 0) {
+      if (code == 200) {
         if (extra[kShowSuccessToast] == true &&
             message != null &&
             message.isNotEmpty) {

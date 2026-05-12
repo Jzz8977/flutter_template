@@ -4,8 +4,6 @@ class RouteNames {
   // 顶层
   static const splash = 'splash';
   static const login = 'login';
-  static const register = 'register';
-  static const forgotPassword = 'forgot-password';
 
   // 底部导航 Tabs
   static const home = 'home';
@@ -41,8 +39,6 @@ class RoutePaths {
 
   static const splash = '/splash';
   static const login = '/login';
-  static const register = '/register';
-  static const forgotPassword = '/forgot-password';
 
   static const home = '/home';
   static const chat = '/chat';

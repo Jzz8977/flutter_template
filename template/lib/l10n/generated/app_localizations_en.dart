@@ -111,4 +111,36 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get validationPasswordMismatch => 'Passwords do not match';
+
+  @override
+  String get loginTitle => 'Sign in';
+
+  @override
+  String get loginWelcome => 'Welcome back';
+
+  @override
+  String get loginPhoneLabel => 'Phone';
+
+  @override
+  String get loginPhoneHint => 'Enter your phone number';
+
+  @override
+  String get loginCodeLabel => 'Code';
+
+  @override
+  String get loginCodeHint => 'Enter the verification code';
+
+  @override
+  String get loginSendCode => 'Send code';
+
+  @override
+  String loginResendIn(int seconds) {
+    return 'Retry in ${seconds}s';
+  }
+
+  @override
+  String get loginCodeSent => 'Code sent. Please check your messages.';
+
+  @override
+  String get loginSubmit => 'Sign in / Sign up';
 }

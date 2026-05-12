@@ -49,7 +49,7 @@ abstract class BaseRepository {
       final raw = response.data;
       if (raw is Map<String, dynamic> && raw.containsKey('code')) {
         final code = (raw['code'] as num?)?.toInt() ?? -1;
-        if (code != 0) {
+        if (code != 200) {
           throw BusinessFailure(
             code: code,
             message: (raw['message'] as String?) ?? 'Operation failed',

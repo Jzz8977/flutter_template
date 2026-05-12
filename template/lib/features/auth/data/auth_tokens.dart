@@ -6,8 +6,9 @@ part 'auth_tokens.g.dart';
 @freezed
 abstract class AuthTokens with _$AuthTokens {
   const factory AuthTokens({
-    @JsonKey(name: 'access_token') required String accessToken,
-    @JsonKey(name: 'refresh_token') String? refreshToken,
+    required String accessToken,
+    String? refreshToken,
+    int? expiresIn,
   }) = _AuthTokens;
 
   factory AuthTokens.fromJson(Map<String, dynamic> json) =>

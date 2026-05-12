@@ -35,5 +35,21 @@
   "validationLengthLimit": "Length must be between {min} and {max}",
   "validationMinLength": "At least {min} characters required",
   "validationMaxLength": "At most {max} characters",
-  "validationPasswordMismatch": "Passwords do not match"
+  "validationPasswordMismatch": "Passwords do not match",
+
+  "loginTitle": "Sign in",
+  "loginWelcome": "Welcome back",
+  "loginPhoneLabel": "Phone",
+  "loginPhoneHint": "Enter your phone number",
+  "loginCodeLabel": "Code",
+  "loginCodeHint": "Enter the verification code",
+  "loginSendCode": "Send code",
+  "loginResendIn": "Retry in {seconds}s",
+  "@loginResendIn": {
+    "placeholders": {
+      "seconds": { "type": "int" }
+    }
+  },
+  "loginCodeSent": "Code sent. Please check your messages.",
+  "loginSubmit": "Sign in / Sign up"
 }

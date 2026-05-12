@@ -17,37 +17,21 @@ class AuthNotifier extends _$AuthNotifier {
     return const AuthState.unauthenticated();
   }
 
-  Future<void> login({
-    required String username,
-    required String password,
-  }) async {
-    state = const AsyncLoading();
-    final repo = ref.read(authRepositoryProvider);
-    final storage = ref.read(secureStorageServiceProvider);
-    try {
-      final tokens = await repo.login(username: username, password: password);
-      await storage.setAccessToken(tokens.accessToken);
-      await storage.setRefreshToken(tokens.refreshToken);
-      state = const AsyncData(AuthState.authenticated());
-    } catch (e, st) {
-      state = AsyncError(e, st);
-    }
+  /// 发送短信验证码。
+  Future<void> sendSmsCode(String phone) {
+    return ref.read(authRepositoryProvider).sendSmsCode(phone);
   }
 
-  Future<void> register({
-    required String username,
-    required String password,
-    String? email,
+  /// 手机号 + 验证码登录。
+  Future<void> smsLogin({
+    required String phone,
+    required String code,
   }) async {
     state = const AsyncLoading();
     final repo = ref.read(authRepositoryProvider);
     final storage = ref.read(secureStorageServiceProvider);
     try {
-      final tokens = await repo.register(
-        username: username,
-        password: password,
-        email: email,
-      );
+      final tokens = await repo.smsLogin(phone: phone, code: code);
       await storage.setAccessToken(tokens.accessToken);
       await storage.setRefreshToken(tokens.refreshToken);
       state = const AsyncData(AuthState.authenticated());
@@ -59,10 +43,13 @@ class AuthNotifier extends _$AuthNotifier {
   Future<void> logout() async {
     final storage = ref.read(secureStorageServiceProvider);
     final repo = ref.read(authRepositoryProvider);
-    try {
-      await repo.logout();
-    } catch (_) {
-      // 失败也要清本地
+    final refresh = await storage.getRefreshToken();
+    if (refresh != null && refresh.isNotEmpty) {
+      try {
+        await repo.logout(refresh);
+      } catch (_) {
+        // 失败也要清本地
+      }
     }
     await storage.clear();
     state = const AsyncData(AuthState.unauthenticated());

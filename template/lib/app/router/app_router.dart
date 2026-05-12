@@ -3,9 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../core/ui/global_keys.dart';
-import '../../features/auth/presentation/forgot_password_page.dart';
 import '../../features/auth/presentation/login_page.dart';
-import '../../features/auth/presentation/register_page.dart';
 import '../../features/auth/presentation/splash_page.dart';
 import '../../features/auth/state/auth_notifier.dart';
 import '../../features/auth/state/auth_state.dart';
@@ -35,14 +33,10 @@ part 'app_router.g.dart';
 
 const _publicRoutes = <String>{
   RoutePaths.login,
-  RoutePaths.register,
-  RoutePaths.forgotPassword,
 };
 
 const _authEntryRoutes = <String>{
   RoutePaths.login,
-  RoutePaths.register,
-  RoutePaths.forgotPassword,
 };
 
 @Riverpod(keepAlive: true)
@@ -89,16 +83,6 @@ GoRouter appRouter(Ref ref) {
         path: RoutePaths.login,
         name: RouteNames.login,
         builder: (_, _) => const LoginPage(),
-      ),
-      GoRoute(
-        path: RoutePaths.register,
-        name: RouteNames.register,
-        builder: (_, _) => const RegisterPage(),
-      ),
-      GoRoute(
-        path: RoutePaths.forgotPassword,
-        name: RouteNames.forgotPassword,
-        builder: (_, _) => const ForgotPasswordPage(),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => MainShell(navigationShell: shell),
